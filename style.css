@@ -1,0 +1,502 @@
+
+/* =========================================
+   EXPEDITION RADIO
+   V1.0 - ONLINE EDITION
+   Main Stylesheet
+   ========================================= */
+
+/* SYSTEM COLORS */
+
+:root {
+    color-scheme: dark;
+
+    --bg: #10191d;
+    --panel: #18262a;
+    --line: #324347;
+    --ink: #e7efea;
+    --muted: #a3b7b4;
+    --green: #a9e0b4;
+    --amber: #efc381;
+    --black: #0b1515;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+/* APPLICATION BACKGROUND */
+
+body {
+    margin: 0;
+    background: radial-gradient(
+        ellipse at top,
+        #26383a 0,
+        var(--bg) 42%
+    );
+    color: var(--ink);
+    font: 15px/1.5 system-ui, -apple-system, sans-serif;
+    min-height: 100dvh;
+}
+
+/* EXPEDITION HEADER */
+
+header {
+    max-width: 1100px;
+    margin: auto;
+    padding: calc(15px + env(safe-area-inset-top)) 18px 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.brand strong {
+    font-size: 20px;
+    letter-spacing: .13em;
+}
+
+.brand small,
+.status small {
+    display: block;
+    color: var(--muted);
+    font-size: 10px;
+    letter-spacing: .12em;
+}
+
+.mark {
+    color: var(--green);
+    font-size: 34px;
+}
+
+.status {
+    text-align: right;
+    font: 12px ui-monospace, monospace;
+    color: var(--green);
+}
+
+/* MAIN APPLICATION LAYOUT */
+
+main {
+    max-width: 1100px;
+    margin: auto;
+    padding: 0 16px calc(30px + env(safe-area-inset-bottom));
+    display: grid;
+    gap: 13px;
+}
+
+/* RADIO PANELS */
+
+.hero,
+.player,
+.panel {
+    border: 1px solid var(--line);
+    background: var(--panel);
+    border-radius: 15px;
+    padding: 16px;
+    min-width: 0;
+}
+
+.hero {
+    background: linear-gradient(
+        135deg,
+        #0b1615,
+        #142923
+    );
+    border-color: #486752;
+}
+
+/* DIGITAL DISPLAY LABELS */
+
+.eyebrow {
+    font: 700 11px/1.5 ui-monospace, monospace;
+    letter-spacing: .13em;
+    color: var(--green);
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.eyebrow span:last-child {
+    margin-left: auto;
+}
+
+/* MAIN FREQUENCY DISPLAY */
+
+.frequency {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    margin: 10px 0 0;
+    color: var(--green);
+}
+
+.frequency input {
+    background: transparent;
+    border: 0;
+    color: inherit;
+    font: 700 clamp(30px, 9vw, 65px)/1.2 ui-monospace, monospace;
+    min-width: 0;
+    width: 100%;
+    padding: 0;
+    letter-spacing: -.055em;
+    appearance: textfield;
+}
+
+.frequency input::-webkit-inner-spin-button {
+    appearance: none;
+}
+
+.frequency span {
+    font: 14px ui-monospace, monospace;
+}
+
+#freqName {
+    color: var(--muted);
+    min-height: 25px;
+}
+
+/* RECEIVER STATUS */
+
+.signal {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 10px 0;
+    border-top: 1px dashed #476050;
+    color: var(--amber);
+    font: 10px ui-monospace, monospace;
+}
+
+/* RADIO CONTROL GROUPS */
+
+.controls,
+.actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin: 8px 0;
+}
+
+.controls > * {
+    flex: 1;
+    min-width: 0;
+}
+
+.actions > * {
+    flex: 1;
+}
+
+/* BUTTONS AND INPUT CONTROLS */
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+    border: 1px solid #435858;
+    color: var(--ink);
+    border-radius: 8px;
+    background: #101d21;
+    padding: 10px 12px;
+    min-height: 44px;
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    font-size: 16px;
+}
+
+button {
+    cursor: pointer;
+    font-weight: 650;
+    font-size: 12px;
+    letter-spacing: .04em;
+    white-space: normal;
+}
+
+button:hover {
+    border-color: var(--green);
+}
+
+button:active {
+    transform: translateY(1px);
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    outline: 2px solid var(--amber);
+    outline-offset: 2px;
+}
+
+button.primary {
+    background: var(--green);
+    color: #15231a;
+    border-color: var(--green);
+}
+
+button:disabled {
+    opacity: .45;
+    cursor: default;
+}
+
+/* TYPOGRAPHY */
+
+h2 {
+    font-size: 21px;
+    line-height: 1.2;
+    margin: 8px 0;
+}
+
+h3 {
+    font-size: 15px;
+    margin: 20px 0 8px;
+}
+
+p {
+    margin: 8px 0;
+}
+
+.hint,
+small {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+/* AUDIO DECK */
+
+.player audio {
+    width: 100%;
+    height: 44px;
+    margin: 6px 0;
+}
+
+/* MAIN NAVIGATION */
+
+nav {
+    display: flex;
+    gap: 5px;
+    position: sticky;
+    top: 0;
+    z-index: 3;
+    background: #10191df5;
+    padding: 6px 0;
+    backdrop-filter: blur(10px);
+}
+
+nav button {
+    flex: 1;
+    padding: 8px 3px;
+    min-width: 0;
+    font-size: 11px;
+}
+
+nav button.active,
+.filters button.active {
+    background: #355444;
+    border-color: var(--green);
+    color: var(--green);
+}
+
+/* SECTION HEADERS */
+
+.sectionhead {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.chip {
+    font: 10px ui-monospace, monospace;
+    border: 1px solid var(--line);
+    padding: 5px 7px;
+    border-radius: 5px;
+    color: var(--muted);
+}
+
+/* CHANNEL BANK FILTERS */
+
+.filters {
+    display: flex;
+    gap: 6px;
+    overflow: auto;
+    padding: 9px 0;
+    scrollbar-width: thin;
+}
+
+.filters button {
+    white-space: nowrap;
+    min-height: 36px;
+    padding: 6px 10px;
+    font-size: 11px;
+}
+
+/* FREQUENCY AND STATION LISTS */
+
+.list {
+    display: grid;
+    gap: 7px;
+    margin-top: 10px;
+}
+
+.item {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 10px;
+    border: 1px solid var(--line);
+    background: #111e22;
+    border-radius: 9px;
+    min-width: 0;
+}
+
+.item .details {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.item strong {
+    display: block;
+    font-size: 14px;
+}
+
+.item small {
+    display: block;
+}
+
+.item .meta {
+    color: var(--green);
+    font: 11px ui-monospace, monospace;
+    display: block;
+    margin-bottom: 3px;
+}
+
+.item button {
+    min-width: 44px;
+    padding: 8px;
+    font-size: 11px;
+}
+
+/* FAVORITES */
+
+.item .star {
+    color: var(--amber);
+    font-size: 18px;
+}
+
+.item .selected {
+    color: var(--green);
+}
+
+/* LINKS AND CONFIGURATION FORMS */
+
+a {
+    color: var(--green);
+}
+
+form {
+    display: grid;
+    gap: 8px;
+}
+
+label {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+textarea {
+    min-height: 80px;
+    resize: vertical;
+}
+
+/* APPLICATION FOOTER */
+
+footer {
+    text-align: center;
+    color: var(--muted);
+    font: 10px/1.8 ui-monospace, monospace;
+    padding: 10px;
+}
+
+/* SYSTEM NOTIFICATIONS */
+
+#toast {
+    position: fixed;
+    bottom: calc(16px + env(safe-area-inset-bottom));
+    left: 50%;
+    transform: translateX(-50%);
+    max-width: 90%;
+    width: max-content;
+    background: #e0e9dc;
+    color: #18251c;
+    border-radius: 8px;
+    padding: 10px 15px;
+    z-index: 10;
+    display: none;
+    font-size: 13px;
+    box-shadow: 0 4px 20px #0008;
+}
+
+/* HIDDEN PANELS */
+
+[hidden] {
+    display: none !important;
+}
+
+/* DESKTOP AND TABLET LAYOUT */
+
+@media (min-width: 780px) {
+
+    main {
+        grid-template-columns: 1.25fr 1fr;
+    }
+
+    .hero,
+    .player {
+        align-self: stretch;
+    }
+
+    nav,
+    .panel,
+    footer {
+        grid-column: 1 / -1;
+    }
+
+    .list {
+        grid-template-columns: repeat(
+            2,
+            minmax(0, 1fr)
+        );
+    }
+
+    .frequency input {
+        font-size: 60px;
+    }
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+
+    * {
+        scroll-behavior: auto !important;
+        transition: none !important;
+    }
+}
+
+/* =========================================
+   END EXPEDITION STYLESHEET
+   ========================================= */
